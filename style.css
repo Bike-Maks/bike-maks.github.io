@@ -217,6 +217,7 @@ section { scroll-margin-top: 1rem; }
 .rowerek__ile { position: absolute; left: 0; bottom: 0; padding: .4rem .9rem; background: var(--bialy); font-size: 1rem; font-weight: 600; }
 .rowerek h2 { font-size: 1.875rem; overflow-wrap: anywhere; }
 .rowerek__cena { margin-top: .25rem; font-size: 1.875rem; font-weight: 700; color: var(--niebieski); }
+.rowerek__stan { width: fit-content; margin: .5rem 0; padding: .15rem .7rem; background: var(--blekit); font-weight: 600; }
 .rowerek__rozmiar { font-weight: 600; }
 .rowerek__opis { margin-top: .5rem; white-space: pre-line; overflow-wrap: anywhere; }
 .rowerek--sprzedany img { opacity: .45; }
