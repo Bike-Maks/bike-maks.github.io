@@ -46,11 +46,24 @@
       <h1>Godziny otwarcia</h1>
       <form id="form-godziny" class="formularz">
         <div id="dni"></div>
+        <h2>Święta</h2>
+        <p>Zaznaczone święta strona sama pokaże jako zamknięte. Potem godziny same wracają. Odznacz te, w które macie otwarte.</p>
+        <div class="formularz" id="swieta"></div>
+        <h2>Urlop</h2>
+        <p>W te dni strona pokaże, że zamknięte. Zostaw puste, jak nie ma urlopu.</p>
+        <div class="pole formularz">
+          <label for="urlop-od">Pierwszy dzień</label>
+          <input id="urlop-od" type="date">
+        </div>
+        <div class="pole">
+          <label for="urlop-do">Ostatni dzień</label>
+          <input id="urlop-do" type="date">
+        </div>
         <h2>Dodatkowa informacja</h2>
-        <p>Na święta, urlop i inne wyjątki. Zostaw puste, jak nic nie ma.</p>
+        <p>Własny dopisek przy godzinach. Zostaw puste, jak nic nie ma.</p>
         <div class="pole formularz">
           <label for="uwaga">Co napisać</label>
-          <input id="uwaga" type="text" maxlength="120" placeholder="np. 25 i 26 grudnia zamknięte.">
+          <input id="uwaga" type="text" maxlength="120" placeholder="np. W piątek otwarte tylko do 15.">
         </div>
         <div class="pole">
           <label for="uwaga-do">Pokazuj do dnia (puste = cały czas)</label>
