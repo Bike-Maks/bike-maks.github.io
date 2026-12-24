@@ -35,3 +35,28 @@ document.getElementById("pokaz-mape").addEventListener("click", () => {
   ramka.src = `https://www.google.com/maps?q=${encodeURIComponent(ADRES)}&hl=pl&z=14&output=embed`;
   document.getElementById("mapa").replaceChildren(ramka);
 });
+
+/* ---------- Godziny otwarcia: zmieniasz je w panel.html ---------- */
+const DNI = { pn: "Poniedziałek", wt: "Wtorek", sr: "Środa", cz: "Czwartek", pt: "Piątek", so: "Sobota", nd: "Niedziela" };
+
+async function pokazGodziny() {
+  const odp = await fetch("godziny.json", { cache: "no-cache" });
+  if (!odp.ok) return;
+  const { dni, uwaga, uwaga_do } = await odp.json();
+  const teraz = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" }); // np. 2026-12-24
+  const dzis = ["nd", "pn", "wt", "sr", "cz", "pt", "so"][new Date(teraz).getUTCDay()];
+  document.getElementById("godziny-lista").replaceChildren(...Object.keys(DNI).map((d) => {
+    const w = document.createElement("div");
+    const dzien = document.createElement("dt");
+    const ile = document.createElement("dd");
+    dzien.textContent = DNI[d] + (d === dzis ? " (dziś)" : "");
+    ile.textContent = Array.isArray(dni[d]) ? dni[d].join("–") : dni[d] === "zamkniete" ? "Zamknięte" : "Zadzwoń";
+    w.classList.toggle("dzis", d === dzis);
+    w.append(dzien, ile);
+    return w;
+  }));
+  const u = document.getElementById("godziny-uwaga");
+  u.textContent = uwaga;
+  u.hidden = !uwaga || (uwaga_do && teraz > uwaga_do);
+}
+pokazGodziny().catch(() => {}); // bez godzin zostaje „Zadzwoń i zapytaj”
