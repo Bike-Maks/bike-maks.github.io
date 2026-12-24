@@ -33,7 +33,7 @@
     <a class="gora__logo" href="#start"><img src="img/logo-biale.svg" alt="Bike-Maks, strona główna" width="896" height="738"></a>
     <nav class="gora__menu" aria-label="Menu">
       <a href="#naprawy">Naprawy</a>
-      <a href="rowery.html">Rowery na sprzedaż</a>
+      <a href="#godziny">Godziny</a>
       <a href="#telefon">Telefon</a>
       <a href="#dojazd">Dojazd</a>
     </nav>
@@ -235,13 +235,21 @@
       </div>
     </section>
 
-    <!-- SKLEP: tylko informacja, bez kupowania -->
-    <section class="obok">
-      <h2>Na miejscu jest też sklep</h2>
+    <!-- GODZINY: dane są w godziny.json, zmieniasz je w panel.html -->
+    <section class="obok" id="godziny">
       <div>
-        <p>Zobacz na stronie, jakie rowery mamy na sprzedaż. Kupujesz na miejscu w Budzyniu.</p>
-        <a class="guzik guzik--granat obok__guzik" href="rowery.html">Zobacz rowery na sprzedaż</a>
+        <h2>Godziny otwarcia</h2>
+        <p class="uwaga" id="godziny-uwaga" hidden></p>
       </div>
+      <dl class="godziny" id="godziny-lista">
+        <div><dt>Zadzwoń i zapytaj</dt><dd>500 061 486</dd></div>
+      </dl>
+    </section>
+
+    <!-- SKLEP: tylko informacja, bez kupowania -->
+    <section class="obok obok--biale">
+      <h2>Na miejscu jest też sklep</h2>
+      <p>Przez stronę nic nie kupisz. Zadzwoń i zapytaj, co jest na miejscu.</p>
     </section>
 
     <!-- DOJAZD -->
@@ -261,6 +269,7 @@
     <img src="img/logo-biale.svg" alt="Bike-Maks" width="896" height="738">
     <p>Serwis i sklep rowerowy<br>Budzyń 72, 32-060 Liszki</p>
     <p><a href="tel:+48500061486">500 061 486</a><br><a href="mailto:bikemaks@gmail.com">bikemaks@gmail.com</a></p>
+    <p><a href="panel.html" rel="nofollow">Panel właściciela</a></p>
   </footer>
 
   <a class="dzwon" href="tel:+48500061486">Zadzwoń: 500 061 486</a>
