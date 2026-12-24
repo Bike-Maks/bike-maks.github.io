@@ -1,0 +1,203 @@
+/* ============ Czcionka (leży w folderze fonts, działa bez internetu) ============ */
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF;
+}
+
+/* ============ Kolory: zmieniasz tu, zmienia się wszędzie ============ */
+:root {
+  --blekit: #00adef;   /* kolor z logo */
+  --granat: #06283d;
+  --niebieski: #006ba3;
+  --mgla: #def3fd;
+  --bialy: #fff;
+  --bok: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* ============ Podstawy ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Jost", "Segoe UI", sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--granat);
+  background: var(--bialy);
+}
+h1, h2, h3, h4, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--granat); outline-offset: 3px; }
+section { scroll-margin-top: 1rem; }
+
+.tylko-czytnik {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skok {
+  position: absolute; left: 1rem; top: -5rem; z-index: 10;
+  padding: .75rem 1.25rem; background: var(--granat); color: var(--bialy);
+}
+.skok:focus { top: 1rem; }
+
+.guzik {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: .5rem 1.6rem;
+  border: 2px solid transparent; border-radius: 99px;
+  font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.guzik--granat { background: var(--granat); color: var(--bialy); }
+.guzik--granat:hover { background: var(--niebieski); }
+.guzik--jasny { background: var(--bialy); color: var(--granat); }
+.guzik--jasny:hover { background: var(--mgla); }
+
+/* ============ Góra strony ============ */
+.gora {
+  display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1.25rem var(--bok);
+  background: var(--blekit);
+}
+.gora__logo { margin-right: auto; line-height: 0; }
+.gora__logo img { width: 5.25rem; height: auto; }
+.gora__menu { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.gora__menu a { padding: .5rem 0; font-weight: 500; text-decoration: none; }
+.gora__menu a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* ============ Start ============ */
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: clamp(1rem, 3vw, 2.5rem) var(--bok) 0;
+  background: var(--blekit);
+  overflow: hidden;
+}
+.start__tekst { align-self: center; padding-bottom: clamp(2rem, 6vw, 5rem); }
+.start h1 { font-size: clamp(2.75rem, 5.7vw, 5.75rem); line-height: 1.06; letter-spacing: -0.03em; }
+.start p { max-width: 30rem; margin-top: 1.5rem; font-size: clamp(1.1875rem, 1.5vw, 1.4rem); line-height: 1.4; font-weight: 500; }
+.start__logo { display: block; align-self: center; justify-self: end; width: 100%; max-width: 40rem; height: auto; padding-bottom: clamp(2rem, 5vw, 4.5rem); }
+
+/* ============ Naprawy ============ */
+.naprawy {
+  padding: 1.75rem var(--bok) clamp(3rem, 6vw, 5rem);
+  background: var(--granat); color: var(--bialy);
+}
+.naprawy :focus-visible { outline-color: var(--blekit); }
+.zakladki { display: flex; flex-wrap: wrap; gap: .5rem; }
+.zakladki button {
+  min-height: 3rem; padding: .35rem 1.25rem;
+  border: 2px solid rgb(255 255 255 / .35); border-radius: 99px;
+  background: none; font-weight: 500; cursor: pointer;
+}
+.zakladki button:hover { border-color: var(--bialy); }
+.zakladki button[aria-selected="true"] { background: var(--blekit); border-color: var(--blekit); color: var(--granat); font-weight: 600; }
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 4.5vw, 4rem) 0 clamp(2rem, 4vw, 3.5rem);
+}
+.panel h3 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.panel h4 { margin-bottom: .75rem; font-size: 1.1875rem; font-weight: 600; color: var(--blekit); }
+.panel li + li { margin-top: .6rem; }
+.panel li { line-height: 1.35; }
+.naprawy__akcja { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+/* ============ Telefon ============ */
+.telefon { padding: clamp(3.5rem, 7vw, 6.5rem) var(--bok); }
+.wielki-tel {
+  display: block; width: fit-content; margin: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(.75rem, 1.5vw, 1.25rem);
+  font-size: min(14.6vw, 14rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em;
+  color: var(--niebieski); text-decoration: none; white-space: nowrap;
+}
+.wielki-tel:hover { color: var(--granat); }
+.mail {
+  display: block; width: fit-content; margin-bottom: clamp(2rem, 4vw, 3.5rem); padding: .25rem 0;
+  font-size: clamp(1.375rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.2;
+  text-decoration-thickness: 2px; text-underline-offset: .2em;
+}
+.mail:hover { color: var(--niebieski); }
+.telefon__lista {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 7vw, 7rem);
+}
+.telefon__lista p { max-width: 32rem; }
+.telefon__lista li { padding: .7rem 0; border-top: 2px solid var(--mgla); font-weight: 500; }
+.telefon__lista li:first-child { padding-top: 0; border-top: 0; }
+
+/* ============ Sklep i wypożyczalnia ============ */
+.obok {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(2rem, 7vw, 7rem);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--bok);
+  background: var(--mgla);
+}
+.obok h3 { font-size: 1.75rem; letter-spacing: -0.01em; }
+.obok p { max-width: 30rem; margin-top: .5rem; }
+.obok__lista > div + div { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--blekit); }
+
+/* ============ Dojazd ============ */
+.dojazd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--blekit); }
+.dojazd__tekst { padding: clamp(3.5rem, 8vw, 7rem) var(--bok); }
+.dojazd p { max-width: 26rem; margin: 1.25rem 0 2rem; font-weight: 500; }
+.mapa { display: grid; place-items: center; min-height: 24rem; background: var(--niebieski); }
+.mapa iframe { display: block; width: 100%; height: 100%; min-height: 24rem; border: 0; }
+
+/* ============ Stopka ============ */
+.stopka {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  padding: 2.5rem var(--bok);
+  background: var(--granat); color: var(--bialy);
+}
+.stopka img { width: 5.25rem; height: auto; }
+.stopka a { display: inline-block; padding: .15rem 0; text-underline-offset: .25em; }
+.stopka :focus-visible { outline-color: var(--blekit); }
+
+.dzwon { display: none; }
+
+/* ============ Tablet i telefon ============ */
+@media (max-width: 60rem) {
+  .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .panel h3 { grid-column: 1 / -1; }
+}
+@media (max-width: 47rem) {
+  body { font-size: 1.125rem; padding-bottom: 4.25rem; }
+  .gora__menu { display: none; }
+  .start, .telefon__lista, .obok, .dojazd { grid-template-columns: minmax(0, 1fr); }
+  .start { gap: 0; }
+  .start__tekst { padding-bottom: 2.25rem; }
+  .naprawy { padding-top: 1.25rem; }
+  .naprawy__akcja .guzik { display: none; } /* na telefonie jest stały pasek na dole */
+  .zakladki button { padding-inline: 1rem; }
+  .mapa, .mapa iframe { min-height: 20rem; }
+  .dzwon {
+    position: fixed; inset: auto 0 0; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 4.25rem; padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bialy); color: var(--granat);
+    border-top: 3px solid var(--blekit);
+    font-size: 1.25rem; font-weight: 700; text-decoration: none;
+  }
+}
+@media (max-width: 30rem) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .gora__tel { padding-inline: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

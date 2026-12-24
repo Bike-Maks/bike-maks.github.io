@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike-Maks | Serwis rowerowy, Budzyń 72, Liszki</title>
+  <meta name="description" content="Serwis rowerowy Bike-Maks w Budzyniu pod Krakowem. Koła, hamulce, napęd, przeglądy. Zadzwoń: 500 061 486.">
+  <meta name="theme-color" content="#00adef">
+  <link rel="icon" href="img/ikona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BikeStore",
+    "name": "Bike-Maks",
+    "telephone": "+48500061486",
+    "email": "bikemaks@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Budzyń 72",
+      "postalCode": "32-060",
+      "addressLocality": "Liszki",
+      "addressCountry": "PL"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skok" href="#tresc">Przejdź do treści</a>
+
+  <header class="gora">
+    <a class="gora__logo" href="#start"><img src="img/logo-biale.svg" alt="Bike-Maks, strona główna" width="896" height="738"></a>
+    <nav class="gora__menu" aria-label="Menu">
+      <a href="#naprawy">Naprawy</a>
+      <a href="#telefon">Telefon</a>
+      <a href="#dojazd">Dojazd</a>
+    </nav>
+    <a class="guzik guzik--granat gora__tel" href="tel:+48500061486">500 061 486</a>
+  </header>
+
+  <main id="tresc">
+
+    <!-- START: hasło i oryginalne logo z wizytówki -->
+    <section class="start" id="start">
+      <div class="start__tekst">
+        <h1>Stuka, trze albo przeskakuje? Naprawimy.</h1>
+        <p>Bike-Maks to serwis rowerowy w Budzyniu pod Krakowem. Wybierz niżej, co nie gra w twoim rowerze.</p>
+      </div>
+
+      <img class="start__logo" src="img/logo-biale.svg" alt="" width="896" height="738">
+    </section>
+
+    <!-- NAPRAWY: wybór części roweru -->
+    <section class="naprawy" id="naprawy" aria-labelledby="naprawy-tytul">
+      <h2 class="tylko-czytnik" id="naprawy-tytul">Co naprawiamy</h2>
+
+      <div class="zakladki" role="tablist" aria-label="Wybierz część roweru">
+        <button type="button" role="tab" id="z-naped" aria-controls="p-naped" data-czesc="naped">Napęd</button>
+        <button type="button" role="tab" id="z-hamulce" aria-controls="p-hamulce" data-czesc="hamulce">Hamulce</button>
+        <button type="button" role="tab" id="z-kola" aria-controls="p-kola" data-czesc="kola">Koła</button>
+        <button type="button" role="tab" id="z-kierownica" aria-controls="p-kierownica" data-czesc="kierownica">Kierownica</button>
+        <button type="button" role="tab" id="z-siodelko" aria-controls="p-siodelko" data-czesc="siodelko">Siodełko</button>
+        <button type="button" role="tab" id="z-rama" aria-controls="p-rama" data-czesc="rama">Rama</button>
+        <button type="button" role="tab" id="z-calosc" aria-controls="p-calosc" data-czesc="calosc">Cały rower</button>
+      </div>
+
+      <div class="panele">
+        <article class="panel" role="tabpanel" id="p-naped" aria-labelledby="z-naped">
+          <h3>Łańcuch przeskakuje, biegi nie wchodzą</h3>
+          <div class="panel__obj">
+            <h4>Po czym poznasz</h4>
+            <ul>
+              <li>Pod górkę łańcuch przeskakuje na zębach</li>
+              <li>Przerzutka wrzuca bieg z opóźnieniem albo wcale</li>
+              <li>Coś trzeszczy przy każdym obrocie korbą</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Regulacja przerzutek</li>
+              <li>Wymiana łańcucha i kasety</li>
+              <li>Wymiana suportu i korby</li>
+              <li>Czyszczenie i smarowanie napędu</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p-hamulce" aria-labelledby="z-hamulce">
+          <h3>Hamulce piszczą albo słabo łapią</h3>
+          <div class="panel__obj">
+            <h4>Po czym poznasz</h4>
+            <ul>
+              <li>Klamka dochodzi prawie do kierownicy</li>
+              <li>Piszczy przy każdym hamowaniu</li>
+              <li>Klocek cały czas trze o koło lub tarczę</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Regulacja hamulców</li>
+              <li>Wymiana klocków i tarcz</li>
+              <li>Nowe linki i pancerze</li>
+              <li>Odpowietrzanie hydrauliki</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p-kola" aria-labelledby="z-kola">
+          <h3>Koło bije na boki albo schodzi powietrze</h3>
+          <div class="panel__obj">
+            <h4>Po czym poznasz</h4>
+            <ul>
+              <li>Koło chwieje się, gdy patrzysz na nie z góry</li>
+              <li>Pompujesz wieczorem, rano jest flak</li>
+              <li>Pękła szprycha albo koło ma luz</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Centrowanie kół</li>
+              <li>Wymiana dętek i opon</li>
+              <li>Wymiana szprych</li>
+              <li>Smarowanie piast i kasowanie luzów</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p-kierownica" aria-labelledby="z-kierownica">
+          <h3>Kierownica stuka albo ciężko skręca</h3>
+          <div class="panel__obj">
+            <h4>Po czym poznasz</h4>
+            <ul>
+              <li>Stuka z przodu, gdy hamujesz</li>
+              <li>Kierownica przeskakuje przy skręcaniu</li>
+              <li>Chwyty się kręcą albo są zdarte</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Regulacja sterów</li>
+              <li>Wymiana łożysk sterów</li>
+              <li>Wymiana mostka i kierownicy</li>
+              <li>Nowe chwyty i owijki</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p-siodelko" aria-labelledby="z-siodelko">
+          <h3>Siodełko opada albo skrzypi</h3>
+          <div class="panel__obj">
+            <h4>Po czym poznasz</h4>
+            <ul>
+              <li>Po kilku kilometrach siedzisz niżej</li>
+              <li>Skrzypi, gdy pedałujesz na siedząco</li>
+              <li>Sztyca się zapiekła i nie da się jej ruszyć</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Ustawienie wysokości pod ciebie</li>
+              <li>Wymiana siodełka i sztycy</li>
+              <li>Wymiana zacisku</li>
+              <li>Wyciąganie zapieczonej sztycy</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p-rama" aria-labelledby="z-rama">
+          <h3>Rower po wywrotce albo coś skrzypi w ramie</h3>
+          <div class="panel__obj">
+            <h4>Po czym poznasz</h4>
+            <ul>
+              <li>Przerzutka krzywo wisi po upadku</li>
+              <li>Skrzypi i nie wiadomo skąd</li>
+              <li>Widzisz rysę, która może być pęknięciem</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Sprawdzenie ramy po upadku</li>
+              <li>Prostowanie lub wymiana haka przerzutki</li>
+              <li>Szukanie i usuwanie skrzypienia</li>
+              <li>Poprawa gwintów</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel" role="tabpanel" id="p-calosc" aria-labelledby="z-calosc">
+          <h3>Nie wiesz, co mu jest? Sprawdzimy cały</h3>
+          <div class="panel__obj">
+            <h4>Kiedy warto</h4>
+            <ul>
+              <li>Rower stał całą zimę w garażu</li>
+              <li>Kupiłeś używany i nie wiesz, co w nim siedzi</li>
+              <li>Szykujesz się na dłuższą trasę</li>
+            </ul>
+          </div>
+          <div class="panel__rob">
+            <h4>Co robimy</h4>
+            <ul>
+              <li>Przegląd wszystkich części</li>
+              <li>Regulacja hamulców i przerzutek</li>
+              <li>Czyszczenie i smarowanie</li>
+              <li>Lista rzeczy do wymiany, zanim coś ruszymy</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="naprawy__akcja">
+        <a class="guzik guzik--jasny" href="tel:+48500061486">Zadzwoń: 500 061 486</a>
+      </div>
+    </section>
+
+    <!-- TELEFON I MAIL -->
+    <section class="telefon" id="telefon">
+      <h2>Zadzwoń i powiedz, co się dzieje</h2>
+      <a class="wielki-tel" href="tel:+48500061486">500 061 486</a>
+      <a class="mail" href="mailto:bikemaks@gmail.com">bikemaks@gmail.com</a>
+      <div class="telefon__lista">
+        <p>Przez telefon ustalimy, co może być zepsute i kiedy możesz przywieźć rower. Pomoże, jak powiesz:</p>
+        <ul>
+          <li>jaki to rower, np. górski, szosowy, dziecięcy</li>
+          <li>co się psuje i od kiedy</li>
+          <li>na kiedy go potrzebujesz</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKLEP I WYPOŻYCZALNIA: tylko informacja, bez kupowania -->
+    <section class="obok" aria-labelledby="obok-tytul">
+      <h2 id="obok-tytul">Na miejscu masz też</h2>
+      <div class="obok__lista">
+        <div>
+          <h3>Sklep</h3>
+          <p>Przez stronę nic nie kupisz. Zadzwoń i zapytaj, co jest na miejscu.</p>
+        </div>
+        <div>
+          <h3>Wypożyczalnia rowerów</h3>
+          <p>Zadzwoń wcześniej i powiedz, na kiedy i dla ilu osób.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOJAZD -->
+    <section class="dojazd" id="dojazd">
+      <div class="dojazd__tekst">
+        <h2>Budzyń 72, 32-060&nbsp;Liszki</h2>
+        <p>Zadzwoń, zanim przyjedziesz. Będziesz mieć pewność, że ktoś jest na miejscu.</p>
+        <a class="guzik guzik--granat" href="https://www.google.com/maps/dir/?api=1&amp;destination=Budzy%C5%84+72%2C+32-060+Liszki" target="_blank" rel="noopener">Wyznacz trasę</a>
+      </div>
+      <div class="mapa" id="mapa">
+        <button class="guzik guzik--jasny" type="button" id="pokaz-mape">Pokaż mapę Google</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <img src="img/logo-biale.svg" alt="Bike-Maks" width="896" height="738">
+    <p>Serwis, sklep, wypożyczalnia rowerów<br>Budzyń 72, 32-060 Liszki</p>
+    <p><a href="tel:+48500061486">500 061 486</a><br><a href="mailto:bikemaks@gmail.com">bikemaks@gmail.com</a></p>
+  </footer>
+
+  <a class="dzwon" href="tel:+48500061486">Zadzwoń: 500 061 486</a>
+</body>
+</html>
