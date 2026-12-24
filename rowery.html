@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rowery na sprzedaż | Bike-Maks, Liszki</title>
+  <meta name="description" content="Rowery na sprzedaż w Bike-Maks, Budzyń 72, Liszki. Oglądasz i kupujesz na miejscu. Tel. 500 061 486.">
+  <meta name="theme-color" content="#00adef">
+  <link rel="icon" href="img/ikona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="rowery.js" defer></script>
+</head>
+<body>
+  <a class="skok" href="#tresc">Przejdź do treści</a>
+
+  <header class="gora">
+    <a class="gora__logo" href="index.html"><img src="img/logo-biale.svg" alt="Bike-Maks, strona główna" width="896" height="738"></a>
+    <nav class="gora__menu" aria-label="Menu">
+      <a href="index.html#naprawy">Naprawy</a>
+      <a href="rowery.html" aria-current="page">Rowery na sprzedaż</a>
+      <a href="index.html#dojazd">Dojazd</a>
+    </nav>
+    <a class="guzik guzik--granat gora__tel" href="tel:+48500061486">500 061 486</a>
+  </header>
+
+  <main id="tresc">
+    <section class="oferta-start">
+      <h1>Rowery na sprzedaż</h1>
+      <p>Rowery, które mamy na stanie: nasze i takie, które ktoś zostawił u nas do sprzedania. Zadzwoń, przyjedź i kup na miejscu.</p>
+      <p>Chcesz sprzedać swój rower? Zadzwoń, dogadamy się.</p>
+    </section>
+    <section class="oferta" aria-label="Lista rowerów">
+      <p class="oferta__stan" id="stan" role="status">Wczytujemy rowery.</p>
+      <div class="oferta__lista" id="lista"></div>
+    </section>
+  </main>
+
+  <dialog class="galeria" id="galeria" aria-label="Zdjęcia roweru">
+    <img id="g-zdjecie" alt="">
+    <div class="galeria__pasek">
+      <button type="button" class="guzik guzik--jasny" id="g-wstecz">Poprzednie</button>
+      <span id="g-licznik"></span>
+      <button type="button" class="guzik guzik--jasny" id="g-dalej">Następne</button>
+      <button type="button" class="guzik guzik--jasny" id="g-zamknij">Zamknij</button>
+    </div>
+  </dialog>
+
+  <footer class="stopka">
+    <img src="img/logo-biale.svg" alt="Bike-Maks" width="896" height="738">
+    <p>Serwis i sklep rowerowy<br>Budzyń 72, 32-060 Liszki</p>
+    <p><a href="tel:+48500061486">500 061 486</a><br><a href="mailto:bikemaks@gmail.com">bikemaks@gmail.com</a></p>
+    <p><a href="panel.html" rel="nofollow">Panel właściciela</a></p>
+  </footer>
+
+  <a class="dzwon" href="tel:+48500061486">Zadzwoń: 500 061 486</a>
+</body>
+</html>
