@@ -3,6 +3,8 @@
 const REPO = "https://api.github.com/repos/Bike-Maks/bike-maks.github.io/";
 const PLIK = "contents/godziny.json";
 const DNI = { pn: "Poniedziałek", wt: "Wtorek", sr: "Środa", cz: "Czwartek", pt: "Piątek", so: "Sobota", nd: "Niedziela" };
+const SWIETA = ["Nowy Rok", "Trzech Króli", "Wielkanoc", "Poniedziałek Wielkanocny", "1 maja", "3 maja", "Zielone Świątki", "Boże Ciało",
+  "15 sierpnia", "Wszystkich Świętych", "11 listopada", "Wigilia", "Boże Narodzenie", "Drugi dzień świąt"]; // nazwy jak w script.js
 const $ = (id) => document.getElementById(id);
 let klucz = "";
 let wersja = ""; // wersja pliku, żeby nie nadpisać czyjejś zmiany
@@ -80,6 +82,18 @@ function rysuj(g) {
     w.append(nazwa, stan, od, doo);
     return w;
   }));
+  $("swieta").replaceChildren(...SWIETA.map((s) => {
+    const l = document.createElement("label");
+    const c = document.createElement("input");
+    l.className = "ptaszek";
+    c.type = "checkbox";
+    c.value = s;
+    c.checked = !(g.swieta_otwarte || ["Wigilia"]).includes(s);
+    l.append(c, s);
+    return l;
+  }));
+  $("urlop-od").value = g.urlop_od || "";
+  $("urlop-do").value = g.urlop_do || "";
   $("uwaga").value = g.uwaga || "";
   $("uwaga-do").value = g.uwaga_do || "";
 }
@@ -93,7 +107,10 @@ $("form-godziny").addEventListener("submit", (e) => {
     else if (od && doo && od < doo) dni[d] = [od, doo];
     else return powiedz(DNI[d] + ": popraw godziny. Otwarcie musi być przed zamknięciem.", true);
   }
-  const tekst = JSON.stringify({ dni, uwaga: $("uwaga").value.trim(), uwaga_do: $("uwaga-do").value }, null, 2) + "\n";
+  const urlop_od = $("urlop-od").value, urlop_do = $("urlop-do").value;
+  if (!urlop_od !== !urlop_do || urlop_od > urlop_do) return powiedz("Urlop: wpisz pierwszy i ostatni dzień, w dobrej kolejności.", true);
+  const swieta_otwarte = [...document.querySelectorAll("#swieta input:not(:checked)")].map((c) => c.value);
+  const tekst = JSON.stringify({ dni, swieta_otwarte, urlop_od, urlop_do, uwaga: $("uwaga").value.trim(), uwaga_do: $("uwaga-do").value }, null, 2) + "\n";
   pracuj("Zapisuję.", async () => {
     const content = btoa(String.fromCharCode(...new TextEncoder().encode(tekst)));
     wersja = (await api(PLIK, "PUT", { message: "Zmiana godzin otwarcia", content, sha: wersja, branch: "main" })).content.sha;
